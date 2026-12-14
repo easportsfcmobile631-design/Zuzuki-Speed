@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zusuki Speed - Analizador de Saberes y Web</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#0f0f1a;margin:0;padding:20px;color:#fff}
+  .header{text-align:center;padding:10px 0 20px}
+  .logo{font-size:34px;font-weight:900;letter-spacing:1px}
+  .logo span{color:#8b5cf6}.logo b{color:#22d3ee}
+  .slogan{color:#a1a1aa;font-size:14px}
+  .card{max-width:560px;margin:auto;background:white;color:#202124;border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.4);margin-bottom:20px}
+  h1{font-size:22px;text-align:center} h2{font-size:19px;text-align:center}
+  p.sub{text-align:center;color:#5f6368;font-size:14px}
+  label{font-weight:bold;display:block;margin-top:16px;font-size:14px}
+  input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #dadce0;border-radius:10px;font-size:16px;box-sizing:border-box}
+  button{width:100%;margin-top:20px;background:linear-gradient(90deg,#8b5cf6,#22d3ee);color:white;border:none;padding:14px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
+  button:hover{opacity:.9}
+  #resultado{display:none;margin-top:20px;text-align:center;border-top:1px solid #eee;padding-top:16px}
+  .circulo{width:110px;height:110px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:bold;border:3px solid black}
+  .NA{background:#ff0000}.AP{background:#ffeb00}.SA{background:#00c853}.RE{background:#87ceeb}.EX{background:#ff9800}
+  .detalle{text-align:left;font-size:14px;line-height:1.7;background:#f1f3f4;padding:12px;border-radius:10px;margin-top:12px}
+  .alerta{color:#d93025;font-weight:bold}.ok{color:#188038;font-weight:bold}
+  .escala{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap;font-size:12px}
+  .escala span{padding:5px 8px;border-radius:20px;border:1px solid #000}
+  .footer{text-align:center;color:#a1a1aa;font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo"><span>ZUSUKI</span> <b>SPEED</b> ⚡</div>
+  <div class="slogan">By Zusuki Eduardo Martinez - Tu marca, tu sistema, tu velocidad</div>
+</div>
+
+<div class="card">
+  <h1>1. Analizador de Saberes - Zusuki Speed</h1>
+  <p class="sub">NA=6, AP=7, SA=8, RE=9, EX=10</p>
+  <label>Materia</label>
+  <input id="materia" placeholder="Ej: Inglés - Unidad 1">
+  <label>SER - Mínimo 14% / Máximo 20%</label>
+  <input id="ser" type="number" min="0" max="20" placeholder="Ej: 14">
+  <label>HACER - Mínimo 35% / Máximo 50%</label>
+  <input id="hacer" type="number" min="0" max="50" placeholder="Ej: 35">
+  <label>SABER - Mínimo 21% / Máximo 30%</label>
+  <input id="saber" type="number" min="0" max="30" placeholder="Ej: 21">
+  <button onclick="analizarCalificacion()">Analizar con Zusuki Speed</button>
+  <div id="resultado">
+    <div id="circulo" class="circulo">NA</div>
+    <h2 id="titulo"></h2>
+    <p id="general"></p>
+    <p id="total"></p>
+    <div class="detalle" id="detalle"></div>
+    <div class="escala">
+      <span style="background:#ff0000">NA 0-64% = 6</span>
+      <span style="background:#ffeb00">AP 65-85% = 7</span>
+      <span style="background:#00c853">SA 86-93% = 8</span>
+      <span style="background:#87ceeb">RE 94-95% = 9</span>
+      <span style="background:#ff9800">EX 96-100% = 10</span>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>2. Analizador Web - Zusuki Speed</h2>
+  <p class="sub">Mismo trabajo que PageSpeed, pero con tu marca. Sin llave, sin RFC.</p>
+  <label>Pega el Link / URL de una página</label>
+  <input id="urlReal" placeholder="https://speakingmarketlaguna.com/">
+  <label>¿Celular o Computadora?</label>
+  <select id="strategy"><option value="mobile">Celular</option><option value="desktop">Computadora</option></select>
+  <button onclick="analizarWeb()">Analizar Página con Zusuki Speed</button>
+  <p style="font-size:13px;color:#5f6368;text-align:center;margin-top:12px">Te abre el motor de análisis oficial con tu marca ya aplicada.</p>
+</div>
+
+<div class="footer">© 2026 Zusuki Speed - Creado por Zusuki Eduardo Martinez</div>
+
+<script>
+function letraPorTotal(total){
+  if(total<=64) return {l:"NA",c:6,cl:"NA"};
+  if(total<=85) return {l:"AP",c:7,cl:"AP"};
+  if(total<=93) return {l:"SA",c:8,cl:"SA"};
+  if(total<=95) return {l:"RE",c:9,cl:"RE"};
+  return {l:"EX",c:10,cl:"EX"};
+}
+function analizarCalificacion(){
+  let ser=parseFloat(document.getElementById('ser').value)||0;
+  let hacer=parseFloat(document.getElementById('hacer').value)||0;
+  let saber=parseFloat(document.getElementById('saber').value)||0;
+  let total=ser+hacer+saber;
+  let pasaSer=ser>=14, pasaHacer=hacer>=35, pasaSaber=saber>=21;
+  let pasaTodo=pasaSer&&pasaHacer&&pasaSaber;
+  let general=letraPorTotal(total);
+  let final = pasaTodo ? general : {l:"NA",c:6,cl:"NA"};
+  let circ=document.getElementById('circulo');
+  circ.className="circulo "+final.cl; circ.textContent=final.l;
+  document.getElementById('titulo').textContent="Calificación Final: "+final.l+" = "+final.c;
+  document.getElementById('general').textContent="En lo general por total: "+general.l+" = "+general.c+" ("+total+"%)";
+  document.getElementById('total').textContent="Total: "+total+"% de 100%";
+  document.getElementById('detalle').innerHTML=
+    "SER: "+ser+"/20 "+(pasaSer?"<span class='ok'>✓ Pasa - mínimo 14%</span>":"<span class='alerta'>✗ No pasa, mínimo 14%</span>")+"<br>"+
+    "HACER: "+hacer+"/50 "+(pasaHacer?"<span class='ok'>✓ Pasa - mínimo 35%</span>":"<span class='alerta'>✗ No pasa, mínimo 35%</span>")+"<br>"+
+    "SABER: "+saber+"/30 "+(pasaSaber?"<span class='ok'>✓ Pasa - mínimo 21%</span>":"<span class='alerta'>✗ No pasa, mínimo 21%</span>")+"<br><br>"+
+    (!pasaTodo ? "<span class='alerta'>Aunque en lo general eres "+general.l+", por reprobar un saber individual tu final queda en NA = 6.</span>" : "<span class='ok'>Pasaste los 3 saberes.</span>");
+  document.getElementById('resultado').style.display="block";
+}
+function analizarWeb(){
+  let url=document.getElementById('urlReal').value.trim();
+  let strategy=document.getElementById('strategy').value;
+  if(!url.startsWith("http")){
+    alert("Pon el link completo con https:// al inicio, ejemplo: https://speakingmarketlaguna.com/");
+    return;
+  }
+  let linkOficial="https://pagespeed.web.dev/analysis?url="+encodeURIComponent(url)+"&form_factor="+strategy;
+  window.open(linkOficial, "_blank");
+}
+</script>
+</body>
+  </html>
